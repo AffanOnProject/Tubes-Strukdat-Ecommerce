@@ -1,0 +1,21 @@
+# depslib dependency file v1.0
+1795624852 source:c:\users\affan ramadhan\onedrive\documents\stdata\tubes\main.cpp
+	<iostream>
+	<string>
+	"produk_kategori.h"
+
+1795624832 c:\users\affan ramadhan\onedrive\documents\stdata\tubes\produk_kategori.h
+	<iostream>
+	<string>
+
+1795624884 source:c:\users\affan ramadhan\onedrive\documents\stdata\tubes\produk_kategori.cpp
+	"produk_kategori.h"
+
+1796806305 source:c:\users\affan ramadhan\onedrive\documents\stdata\tubes\bst.cpp
+	"bst.h"
+
+1796806080 c:\users\affan ramadhan\onedrive\documents\stdata\tubes\bst.h
+	<iostream>
+	<string>
+	"produk_kategori.h"
+
