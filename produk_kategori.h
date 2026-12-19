@@ -87,5 +87,6 @@ void showAllProdukWithKategori(ListProduk LP, ListRelasi LR);
 void showAllKategoriWithProduk(ListKategori LK, ListRelasi LR);
 int countKategoriOfProduk(ListRelasi LR, adrProduk P);
 int countProdukOfKategori(ListRelasi LR, adrKategori K);
+void analitikPenjualan(ListKategori LK, ListRelasi LR);
 
 #endif // PRODUK_KATEGORI_H_INCLUDED

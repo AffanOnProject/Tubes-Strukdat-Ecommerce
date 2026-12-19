@@ -272,3 +272,78 @@ int countProdukOfKategori(ListRelasi LR, adrKategori K) {
     }
     return count;
 }
+
+void analitikPenjualan(ListKategori LK, ListRelasi LR) {
+    adrKategori K = LK.first;
+    if (K == NULL) {
+        cout << "Belum ada data kategori untuk dianalisis." << endl;
+    } else {
+        adrKategori katTerlaris = NULL;
+        int maxUnit = -1;
+        long long totalPendapatanTerlaris = 0;
+
+        cout << "+-------------+----------------------+------------+----------------------+" << endl;
+        cout << "| ID Kategori | Nama Kategori        | Total Unit | Total Pendapatan     |" << endl;
+        cout << "+-------------+----------------------+------------+----------------------+" << endl;
+
+        while (K != NULL) {
+            int totalUnit = 0;
+            long long totalPendapatan = 0;
+
+            adrRelasi R = LR.first;
+            while (R != NULL) {
+                if (R->child == K) {
+                    totalUnit += R->parent->info.unitTerjual;
+                    totalPendapatan += (long long)R->parent->info.harga * (long long)R->parent->info.unitTerjual;
+                }
+                R = R->next;
+            }
+
+            if (totalUnit > maxUnit) {
+                maxUnit = totalUnit;
+                katTerlaris = K;
+                totalPendapatanTerlaris = totalPendapatan;
+            }
+
+            cout << "| " << K->info.idKategori;
+            int spasiId = 11 - (int)K->info.idKategori.length();
+            while (spasiId > 0) {
+                cout << " ";
+                spasiId--;
+            }
+
+            cout << " | " << K->info.namaKategori;
+            int spasiNama = 20 - (int)K->info.namaKategori.length();
+            while (spasiNama > 0) {
+                cout << " ";
+                spasiNama--;
+            }
+
+            string strUnit = to_string(totalUnit);
+            cout << " | " << strUnit;
+            int spasiUnit = 10 - (int)strUnit.length();
+            while (spasiUnit > 0) {
+                cout << " ";
+                spasiUnit--;
+            }
+
+            string strRp = "Rp" + to_string(totalPendapatan);
+            cout << " | " << strRp;
+            int spasiRp = 20 - (int)strRp.length();
+            while (spasiRp > 0) {
+                cout << " ";
+                spasiRp--;
+            }
+            cout << " |" << endl;
+
+            K = K->next;
+        }
+        cout << "+-------------+----------------------+------------+----------------------+" << endl;
+
+        if (katTerlaris != NULL) {
+            cout << "\n[KATEGORI TERLARIS] " << katTerlaris->info.namaKategori
+                 << " (" << katTerlaris->info.idKategori << ") dengan "
+                 << maxUnit << " unit terjual (Pendapatan: Rp" << totalPendapatanTerlaris << ")." << endl;
+        }
+    }
+}

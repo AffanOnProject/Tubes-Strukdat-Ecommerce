@@ -253,14 +253,14 @@ int main() {
         cout << "|  1. Tambah Kategori             |  10. Cari Kategori (Fast Search)   |" << endl;
         cout << "|  2. Tambah Produk (+Kategori)   |  11. Traversal (In/Pre/Post-Order) |" << endl;
         cout << "|  3. Hubungkan Produk-Kategori   |  12. Visualisasi & Statistik BST   |" << endl;
-        cout << "|  4. Lihat Tabel Produk          |                                    |" << endl;
-        cout << "|  5. Lihat Tabel Kategori        | [ KELUAR ]                         |" << endl;
-        cout << "|  6. Cek Status Relasi           |   0. Tutup Aplikasi                |" << endl;
-        cout << "|  7. Putus Relasi                |                                    |" << endl;
+        cout << "|  4. Lihat Tabel Produk          |  13. Analitik Penjualan            |" << endl;
+        cout << "|  5. Lihat Tabel Kategori        |                                    |" << endl;
+        cout << "|  6. Cek Status Relasi           | [ KELUAR ]                         |" << endl;
+        cout << "|  7. Putus Relasi                |  0. Tutup Aplikasi                 |" << endl;
         cout << "|  8. Hapus Produk                |                                    |" << endl;
         cout << "|  9. Hapus Kategori              |                                    |" << endl;
         cout << "======================================================================" << endl;
-        cout << " >> Masukkan pilihan menu [0-12]: ";
+        cout << " >> Masukkan pilihan menu [0-13]: ";
         cin >> pilihan;
 
         if (pilihan == 1) {
@@ -481,10 +481,13 @@ int main() {
                 cout << " +------------------------------------------------------+" << endl;
             }
 
+        } else if (pilihan == 13) {
+            printBanner("ANALITIK PENJUALAN & KATEGORI TERLARIS");
+            analitikPenjualan(LK, LR);
         } else if (pilihan == 0) {
             printStatus("BYE", "Terima kasih! Program ditutup.");
         } else {
-            printStatus("!", "Pilihan menu tidak valid. Masukkan angka 0 - 12.");
+            printStatus("!", "Pilihan menu tidak valid. Masukkan angka 0 - 13.");
         }
     }
 
